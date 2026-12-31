@@ -20,7 +20,7 @@
     --gold:#c79a2e; --gold-soft:#e8c96a; --gold-ink:#3d2c05;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth;overflow-x:clip}
+  html{scroll-behavior:smooth;overflow-x:clip;-webkit-overflow-scrolling:touch}
   body{overflow-x:clip}
   body{
     margin:0;color:var(--ink);font-size:15px;
@@ -75,7 +75,7 @@
     top:calc(max(env(safe-area-inset-top,0px),0px) + 20px);
     inset-inline-end:max(16px,calc((100vw - 1180px)/2 + 16px));
     background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(214,240,248,.85));
-    backdrop-filter:blur(6px)}
+    }
   .cart-count.pop{animation:countPop .45s ease}
   @keyframes countPop{35%{transform:scale(1.35)}}
   /* quick-call pill at the top, beside the cart: one tap dials directly */
@@ -234,7 +234,7 @@
     border:1.5px solid rgba(198,47,47,.45);
     border-radius:999px 999px 999px 999px / 50% 50% 50% 50%;
     box-shadow:0 4px 14px rgba(3,44,80,.16),inset 0 1px 0 rgba(255,255,255,.8);
-    backdrop-filter:blur(4px);transition:color .4s,background .4s,border-color .4s}
+    transition:color .4s,background .4s,border-color .4s}
   .hours .fish{flex:0 0 auto;width:26px;height:17px;color:#c62f2f;
     transition:color .4s}
   .hours.open{color:#0e7a3d;background:rgba(233,250,238,.88);
@@ -354,7 +354,7 @@
 
   /* ---------- cart / checkout ---------- */
   .sheet-backdrop{position:fixed;inset:0;z-index:70;background:rgba(4,38,70,.55);
-    backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;
+    display:flex;align-items:flex-end;justify-content:center;
     opacity:0;transition:opacity .25s}
   .sheet-backdrop[hidden]{display:none}
   .sheet-backdrop.open{opacity:1}
@@ -463,7 +463,7 @@
      tail wags gently. The small fish stays roughly in place, while the two
      big fish swim slowly from right to left across the sea and loop back,
      keeping their exact shape, size and facing. */
-  .bg-sea{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .bg-sea{position:fixed;inset:0;transform:translateZ(0);backface-visibility:hidden;z-index:0;overflow:hidden;pointer-events:none}
   .wrap{position:relative;z-index:1}
   .sea-photo{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;
     filter:saturate(1.1) contrast(1.04) brightness(.98);
@@ -546,8 +546,8 @@
     animation:swimRight 96s linear infinite;animation-delay:-30s}
   .swimfish.catfish .tail-part{animation-duration:2.4s;animation-delay:-.9s}
   /* sunlight drifting over sea and content together: one shared water */
-  .water-light{position:fixed;inset:-12%;z-index:2;pointer-events:none;
-    mix-blend-mode:soft-light;opacity:.55;
+  .water-light{position:fixed;inset:-12%;transform:translateZ(0);z-index:2;pointer-events:none;
+    opacity:.35;
     background:
       radial-gradient(38% 26% at 22% 18%,rgba(255,255,255,.95),transparent 70%),
       radial-gradient(30% 22% at 78% 30%,rgba(255,255,255,.8),transparent 70%),
