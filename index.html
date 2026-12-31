@@ -591,6 +591,22 @@
   @media(max-width:639px){
     .wrap{zoom:.88}
   }
+
+  /* plates turn free in the water: no card/strip background behind
+     them, smaller so they never touch the edges, a soft water
+     splash ring under the centre plate instead */
+  .stage-card{background:none;border:none;box-shadow:none}
+  .stage-card::before{display:none}
+  .stage{overflow:visible}
+  .stage::before{width:min(56%,280px);bottom:2%;
+    border-color:rgba(255,255,255,.5);
+    box-shadow:0 0 0 12px rgba(255,255,255,.08),0 0 0 26px rgba(255,255,255,.05),
+      inset 0 0 22px rgba(255,255,255,.14)}
+  .fish{width:min(60vw,300px)}
+  @media(max-width:639px){
+    .stage{height:64vw}
+    .fish{width:52vw}
+  }
   @media (prefers-reduced-motion: reduce){
     *{animation:none!important;transition:none!important}
     html{scroll-behavior:auto}
